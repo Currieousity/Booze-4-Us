@@ -1,0 +1,17 @@
+{
+  "name": "khaotic-screen-rebuild",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "description": "KHAOTIC screens with server-authoritative local multiplayer",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "preview": "node server/index.js",
+    "bundle": "python3 scripts/package_preview.py",
+    "build:vercel": "node scripts/vercel-build.mjs",
+    "test": "node --test --test-isolation=none --test-reporter=spec tests/*.test.js",
+    "check": "node scripts/check.mjs"
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FCEBDA">
+    <meta name="description" content="KHAOTIC — host a party, join your friends, and play together on your own phones.">
+    <title>KHAOTIC · Play together</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./assets/fonts/TitanOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./assets/fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game-screen">Skip to game</a>
+    <div class="preview-layout">
+      <aside id="preview-panel" class="preview-panel" aria-label="Screen preview controls"></aside>
+      <main class="preview-stage">
+        <div class="stage-caption" aria-hidden="true"><span class="caption-line"></span> THE PARTY STARTS HERE <span class="caption-line"></span></div>
+        <div id="game-screen" class="game-screen" tabindex="-1"></div>
+        <p class="stage-footnote">Made for your most questionable friends.</p>
+      </main>
+    </div>
+    <button id="preview-toggle" class="preview-toggle" aria-controls="preview-panel" aria-expanded="false" aria-label="Open screen preview controls"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+    <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <noscript>This local preview needs JavaScript for game choices and writing controls.</noscript>
+  </body>
+</html>

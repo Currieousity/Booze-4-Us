@@ -1,0 +1,19 @@
+KHAOTIC MULTIPLAYER — SAME WI-FI TEST
+
+1. Install Node.js 24 LTS on ONE computer.
+2. Open this folder.
+3. Windows: open start-khaotic.cmd.
+   macOS/Linux: run sh start-khaotic.sh.
+   Or run npm start from this folder.
+4. Read the "Same-network players" address printed by the server.
+5. Open that address on all phones and the host computer, on the same Wi-Fi.
+6. One player chooses Host. Others choose Player and enter the room code.
+7. At least 3 players must be ready. The host then starts the game.
+
+Keep the server window open while playing.
+The small menu button on a phone opens host/room controls.
+Some point formulas were never defined; the host awards those points.
+
+The offline HTML file is still the single-device screen demo.
+For real multiplayer, everyone must open the same RUNNING server address.
+See README.md for rules, limitations, tests, and connection troubleshooting.
