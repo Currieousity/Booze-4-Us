@@ -137,3 +137,6 @@
 @media(max-width:759px){.multiplayer-app .preview-panel{overflow-y:auto}.multiplayer-app .preview-toggle[hidden]{display:none}.session-home,.session-lobby,.session-finished{padding-top:max(18px,env(safe-area-inset-top))}.session-home .home-badge{max-height:220px}.multiplayer-app .panel-brand{min-height:42px}}
 .host-tally{margin-top:22px}.host-tally h3{font-size:13px;font-weight:1000;margin:0 0 9px}.host-tally ul{list-style:none;padding:0;margin:0}.host-tally li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #210b382b;font-size:12px;line-height:1.4;font-weight:850}.host-tally li>span{flex:1;overflow-wrap:anywhere}.host-tally li small{display:block;color:#96769d;font-size:11px}.host-tally li b{color:var(--k-coral);font-size:18px}.tally-reveal{font-size:12px;color:var(--k-purple);font-weight:950;margin:0 0 9px}
 .is-live .timer-pill[hidden]{display:none}
+/* Blend the supplied cream-backed artwork against a concrete local surface. */
+.game-header .logo-wrap{background:var(--k-cream);isolation:isolate}
+.phase-writing .game-header .logo-wrap{background:var(--k-writing)}

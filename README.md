@@ -16,7 +16,7 @@ Configure these **server-side** environment variables in Vercel:
 
 The additional store key is required by database RLS. Its SHA-256 hash is installed through `server/cloud-schema.js`; the original key stays in Vercel environment storage. The publishable Supabase key alone cannot read or write room data. There is no service-role key in browser code, and no privileged `SECURITY DEFINER` database function.
 
-A dedicated **Khaotic** Supabase project was prepared on a quoted $0/month project plan. No unrelated project is used. The Vercel project uses `vercel.json`, Node 24, `dist` for assets, and `api/game.js` for requests. `npm run build:vercel` validates the deployable source. See `docs/DEPLOYMENT.md` for verification and operational details.
+A dedicated **Khaotic** Supabase project was prepared on a quoted $0/month project plan. No unrelated project is used. The live Vercel URL is https://khaotic-drinking-game.vercel.app/. The project uses `vercel.json`, Node 24, `dist` for assets, and `api/game.js` for requests. `npm run build:vercel` validates the deployable source. See `docs/DEPLOYMENT.md` for verification and operational details.
 
 Once hosted, players can join from different locations by opening the shared Vercel URL. They do not need Node, the source ZIP, or the same Wi-Fi. The original game-rule limitations below still apply.
 
@@ -84,7 +84,7 @@ npm run bundle
 
 The suite includes an actual HTTP/SSE integration test with three independent authenticated clients, alongside room authorization, private submissions, self-vote and stale-vote rejection, timer continuity, pause/expiry, shared scoring, idempotency, persistence, host transfer, live rendering of every game, and all original screen-fixture checks.
 
-Browser visual testing was attempted, but this environment’s preview relay timed out. HTTP/SSE multiplayer behavior and automated checks passed; browser layouts, physical phones, and exact PDF correspondence remain unverified. The referenced PDFs were not attached; the supplied written inventory and original logos were the available visual sources.
+The deployed site was checked in three independent browser tabs: host/join, ready state, private writing, shared voting, score updates, and refresh/reconnection passed. The writing screen was also checked for horizontal overflow and CTA overlap in the browser. Physical-phone testing, the remaining individual layouts, and exact PDF correspondence remain unverified. The referenced PDFs were not attached; the supplied written inventory and original logos were the available visual sources.
 
 ## Architecture
 
