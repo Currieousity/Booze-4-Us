@@ -10,6 +10,10 @@ Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `KHAOTIC_STORE_KEY` as serve
 
 The Supabase project uses two KHAOTIC tables with RLS enabled. `server/cloud-schema.js` generates the initial SQL from the SHA-256 hash of a cryptographically random server key. API calls must supply both the project publishable key and the extra server-only credential. The RLS policy grants no rows without it. The rate-limit RPC is `SECURITY INVOKER`, has an empty search path, and remains subject to the same RLS.
 
+The configured project also keeps the store credential encrypted in Supabase Vault as `khaotic_store_key`, so an interrupted deployment session can recover it through the owner's privileged database connection. Neither `anon` nor `authenticated` has permission to read the decrypted Vault view. `scripts/configure-vercel.mjs` accepts recovered configuration over hidden stdin and pipes it into Vercel secret environment variables. No secret values are written to a deployment file or logged.
+
+`.vercelignore` explicitly excludes local databases, CLI authentication files, downloaded artifacts, Git metadata, and `.env` files from deployment uploads.
+
 ## Persistence and concurrency
 
 Each function loads one room, validates its player token and operation through the original room engine, then persists a new revision. Updates include the previous revision as a database filter. A conflicting writer reloads and retries; it cannot overwrite another participant’s vote or a newer phase. Vote IDs and score action IDs also prevent accidental replay.

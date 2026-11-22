@@ -1,0 +1,10 @@
+.git/
+.data/
+.vercel/
+.openai/
+artifacts/
+node_modules/
+.env
+.env.*
+__pycache__/
+.DS_Store

@@ -19,3 +19,7 @@ The owner subsequently authorized multiplayer. A real Node/SQLite backend, room 
 The original screen viewer remains unchanged in behavior. In live mode, the host facilitates unknown scoring awards. Most Likely To uses one fixed common completion so actual rankings can be compared coherently. Top-three games retain the pictured single selection and do not claim a completed ranking engine. Boast/Roast content now comes from room submissions. Timer expiry, host controls, persistence, reconnect behavior, and host transfer are explicitly documented implementation choices for the multiplayer test build.
 
 Wheel games, Mystery Round, tomatoes, matchmaking, AI, analytics, final punishment assignment/fulfillment, and public hosting remain outside this extension.
+
+## Hosted extension (v1.2)
+
+The owner then explicitly requested GitHub and Vercel deployment. The hosted adapter is implemented and tested against a dedicated Supabase project, preserving the same game-rule limitations above. Online updates use short authorized snapshot requests so rooms survive independent Vercel function instances. The local SSE/SQLite option remains available. Publishing the source repository and deploying the website are separate account actions; the implementation alone does not establish that either action has completed.
