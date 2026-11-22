@@ -20,6 +20,8 @@ The configured project also keeps the store credential encrypted in Supabase Vau
 
 Run `begin` to request or resume approval, `complete` after approving, `make-private` to apply the owner-authorized visibility change, and `push` after checking the private result. The game itself does not use these setup credentials or this script.
 
+Some managed workspaces replace outbound GitHub API credentials with their connected integration. An approved device token can then still receive `Resource not accessible by integration` when changing visibility. Repeating device authorization does not fix that routing constraint. The repository owner must change visibility in GitHub's repository settings, or an environment administrator must configure the intended credential route. Verify the repository is private before uploading source.
+
 ## Persistence and concurrency
 
 Each function loads one room, validates its player token and operation through the original room engine, then persists a new revision. Updates include the previous revision as a database filter. A conflicting writer reloads and retries; it cannot overwrite another participant’s vote or a newer phase. Vote IDs and score action IDs also prevent accidental replay.
@@ -36,4 +38,4 @@ Rooms idle for 12 hours expire. Expired rooms and short-lived rate buckets are c
 
 After deployment, check `/api/health`, load the home page, then create a test room and join from three separate browser sessions. Do not treat a successful static page alone as proof that online multiplayer is configured.
 
-The screenshot-reference PDFs were not supplied. Previous managed browser preview attempts were blocked by the environment’s relay, so screenshot fidelity and physical-phone layout verification are separate from automated backend verification.
+The screenshot-reference PDFs were not supplied. The production deployment was checked with three independent browser sessions through joining, writing, voting, host scoring, and reconnecting. A narrow browser viewport was also checked; all 21 screen designs and physical-phone layouts have not been comprehensively verified against the missing PDFs.
