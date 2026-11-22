@@ -1,6 +1,8 @@
 # KHAOTIC — online and local multiplayer
 
-The 21-screen reconstruction now includes **real same-network multiplayer for 3–8 players**. A small Node.js server owns each lobby, submissions, votes, deadlines, and scores. Everyone plays on their own phone. The original offline screen preview remains available.
+The 21-screen reconstruction includes **online multiplayer for 3–8 players**, plus local same-network play. The server owns each lobby, submissions, votes, deadlines, and scores. Everyone plays on their own phone. The original offline screen preview remains available.
+
+**[Play KHAOTIC online](https://khaotic-drinking-game.vercel.app/)** — host a room and share its code with friends.
 
 ## Online deployment on Vercel
 

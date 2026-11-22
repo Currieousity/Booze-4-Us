@@ -14,13 +14,15 @@ The configured project also keeps the store credential encrypted in Supabase Vau
 
 `.vercelignore` explicitly excludes local databases, CLI authentication files, downloaded artifacts, Git metadata, and `.env` files from deployment uploads.
 
-## Private GitHub upload
+## GitHub source publishing
+
+The public source repository is https://github.com/Currieousity/Khaotic-Drinking-Game. Database contents, real environment files, deployment credentials, and local authorization state are excluded from source uploads and downloads. The live game keeps its credentials in server environment storage.
 
 `scripts/github-device-auth.mjs` makes GitHub's device authorization resumable. It stores the pending authorization in the ignored `.data` directory with owner-only permissions, so a workspace restart does not interrupt the approval. It requests the repository scope needed to change visibility, verifies the owning account and the exact repository ID, and refuses a source push until GitHub reports the repository as private. Tokens are never printed or placed in a command argument. The upload uses a credential passed privately to Git's process environment.
 
-Run `begin` to request or resume approval, `complete` after approving, `make-private` to apply the owner-authorized visibility change, and `push` after checking the private result. The game itself does not use these setup credentials or this script.
+For an optional private-repository workflow, run `begin` to request or resume approval, `complete` after approving, `make-private` to apply the owner-authorized visibility change, and `push` after checking the private result. This helper deliberately supports private uploads only. The game itself does not use these setup credentials or this script.
 
-Some managed workspaces replace outbound GitHub API credentials with their connected integration. An approved device token can then still receive `Resource not accessible by integration` when changing visibility. Repeating device authorization does not fix that routing constraint. The repository owner must change visibility in GitHub's repository settings, or an environment administrator must configure the intended credential route. Verify the repository is private before uploading source.
+Some managed workspaces replace outbound GitHub API credentials with their connected integration. An approved device token can then still receive `Resource not accessible by integration` when changing visibility. Repeating device authorization does not fix that routing constraint. A private-repository workflow requires the owner to change visibility in GitHub's repository settings, or an environment administrator to configure the intended credential route.
 
 ## Persistence and concurrency
 
