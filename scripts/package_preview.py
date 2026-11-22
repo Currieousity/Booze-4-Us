@@ -47,7 +47,7 @@ assert not re.search(r'(src|href)="\./|url\([\'"]?\./', html), 'Standalone artif
 with zipfile.ZipFile(OUT / 'KHAOTIC-source.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(ROOT.rglob('*')):
         relative = path.relative_to(ROOT)
-        if path.is_file() and relative.parts[0] not in {'.git', '.data', '.vercel', 'artifacts', 'node_modules', '__pycache__'} and (not path.name.startswith('.env') or path.name == '.env.example'):
+        if path.is_file() and relative.parts[0] not in {'.git', '.data', '.vercel', '.openai', 'artifacts', 'node_modules', '__pycache__'} and (not path.name.startswith('.env') or path.name == '.env.example'):
             archive.write(path, Path('khaotic') / relative)
 
 print('Created artifacts/KHAOTIC-preview.html (offline; open directly in a browser)')

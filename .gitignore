@@ -2,6 +2,7 @@ node_modules/
 __pycache__/
 .DS_Store
 .data/
+.openai/
 .env
 .env.*
 .vercel/
