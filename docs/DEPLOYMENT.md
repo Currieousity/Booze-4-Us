@@ -14,6 +14,12 @@ The configured project also keeps the store credential encrypted in Supabase Vau
 
 `.vercelignore` explicitly excludes local databases, CLI authentication files, downloaded artifacts, Git metadata, and `.env` files from deployment uploads.
 
+## Private GitHub upload
+
+`scripts/github-device-auth.mjs` makes GitHub's device authorization resumable. It stores the pending authorization in the ignored `.data` directory with owner-only permissions, so a workspace restart does not interrupt the approval. It requests the repository scope needed to change visibility, verifies the owning account and the exact repository ID, and refuses a source push until GitHub reports the repository as private. Tokens are never printed or placed in a command argument. The upload uses a credential passed privately to Git's process environment.
+
+Run `begin` to request or resume approval, `complete` after approving, `make-private` to apply the owner-authorized visibility change, and `push` after checking the private result. The game itself does not use these setup credentials or this script.
+
 ## Persistence and concurrency
 
 Each function loads one room, validates its player token and operation through the original room engine, then persists a new revision. Updates include the previous revision as a database filter. A conflicting writer reloads and retries; it cannot overwrite another participant’s vote or a newer phase. Vote IDs and score action IDs also prevent accidental replay.
