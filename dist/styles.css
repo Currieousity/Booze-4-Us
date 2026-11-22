@@ -140,3 +140,4 @@
 /* Blend the supplied cream-backed artwork against a concrete local surface. */
 .game-header .logo-wrap{background:var(--k-cream);isolation:isolate}
 .phase-writing .game-header .logo-wrap{background:var(--k-writing)}
+.panel-brand>img{height:auto}
