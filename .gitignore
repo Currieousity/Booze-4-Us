@@ -3,11 +3,7 @@ __pycache__/
 .DS_Store
 .data/
 .openai/
-.env
-.env.*
-.vercel/
-artifacts/
-!.env.example
-.vercel
 .env*
+.vercel
+artifacts/
 !.env.example

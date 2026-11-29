@@ -1,8 +1,8 @@
-# KHAOTIC — online and local multiplayer
+# Booze 4' Us — online and local multiplayer
 
 The 21-screen reconstruction includes **online multiplayer for 3–8 players**, plus local same-network play. The server owns each lobby, submissions, votes, deadlines, and scores. Everyone plays on their own phone. The original offline screen preview remains available.
 
-**[Play KHAOTIC online](https://khaotic-drinking-game.vercel.app/)** — host a room and share its code with friends.
+**[Play Booze 4' Us online](https://booze-4-us.vercel.app/)** — host a room and share its code with friends.
 
 ## Online deployment on Vercel
 
@@ -18,22 +18,21 @@ Configure these **server-side** environment variables in Vercel:
 
 The additional store key is required by database RLS. Its SHA-256 hash is installed through `server/cloud-schema.js`; the original key stays in Vercel environment storage. The publishable Supabase key alone cannot read or write room data. There is no service-role key in browser code, and no privileged `SECURITY DEFINER` database function.
 
-A dedicated **Khaotic** Supabase project was prepared on a quoted $0/month project plan. No unrelated project is used. The live Vercel URL is https://khaotic-drinking-game.vercel.app/. The project uses `vercel.json`, Node 24, `dist` for assets, and `api/game.js` for requests. `npm run build:vercel` validates the deployable source. See `docs/DEPLOYMENT.md` for verification and operational details.
+A dedicated Supabase project for **Booze 4' Us** was prepared on a quoted $0/month project plan. No unrelated project is used. The live Vercel URL is https://booze-4-us.vercel.app/. The project uses `vercel.json`, Node 24, `dist` for assets, and `api/game.js` for requests. `npm run build:vercel` validates the deployable source. See `docs/DEPLOYMENT.md` for verification and operational details.
 
-Once hosted, players can join from different locations by opening the shared Vercel URL. They do not need Node, the source ZIP, or the same Wi-Fi. The original game-rule limitations below still apply.
+Once hosted, players can join from different locations by opening the shared Vercel URL. They do not need Node or the same Wi-Fi. The original game-rule limitations below still apply.
 
 ## Start a game locally with friends
 
 1. Install **Node.js 24 LTS** on one computer. No other packages, accounts, keys, database setup, or `npm install` are needed.
-2. Unzip `KHAOTIC-multiplayer.zip` and open its `khaotic` folder.
-3. On Windows, open `start-khaotic.cmd`. On macOS/Linux, run `sh start-khaotic.sh`, or run `npm start` from this folder.
-4. Keep that computer and every phone on the **same Wi-Fi**. The terminal prints a line like `Same-network players: http://192.168.1.20:3000`. Open the actual address it prints on the computer and the phones. `localhost` only works on the computer running the server.
-5. One person taps **Host**, enters their name, and shares the six-character code. Everyone else taps **Player**, enters a name and that code, then taps **I’m ready**.
-6. With at least three ready players, the host starts the game. Keep the server running throughout play.
+2. On Windows, open `start-khaotic.cmd`. On macOS/Linux, run `sh start-khaotic.sh`, or run `npm start` from this folder.
+3. Keep that computer and every phone on the **same Wi-Fi**. The terminal prints a line like `Same-network players: http://192.168.1.20:3000`. Open the actual address it prints on the computer and the phones. `localhost` only works on the computer running the server.
+4. One person taps **Host**, enters their name, and shares the six-character code. Everyone else taps **Player**, enters a name and that code, then taps **I’m ready**.
+5. With at least three ready players, the host starts the game. Keep the server running throughout play.
 
 If a phone cannot connect, verify the printed network address, that everyone is on the same network, and that the computer allows incoming connections to TCP port 3000. Guest Wi-Fi can isolate devices from each other. This does not require router port forwarding.
 
-The downloaded offline HTML remains a single-device screen demo; opening separate HTML copies does not create a shared server. For local play, run the Node server above. For online play, use the deployed Vercel URL after the hosted environment is configured.
+For local play, run the Node server above. For online play, use the deployed Vercel URL after the hosted environment is configured.
 
 ## Shared game flow
 
@@ -108,8 +107,4 @@ The frontend stays plain HTML/CSS/JavaScript with shared game components. Vercel
 
 Optional environment settings: `PORT` (default 3000), `KHAOTIC_HOST` (default `0.0.0.0`), `KHAOTIC_DATA_FILE` (SQLite filename), and `KHAOTIC_ALLOWED_ORIGINS` (explicit comma-separated reverse-proxy origins, if hosting later). Do not put a room database in the public `dist` directory. One server process owns a database; horizontal deployment and distributed room ownership would need a separate design.
 
-The `.openai/hosting.json` static directory is retained for the original screen assets. A static-only deployment cannot serve the multiplayer API. The current task explicitly authorizes GitHub and Vercel deployment. A dedicated Supabase project supports the hosted backend; unrelated projects remain untouched.
-
-## Offline screen preview
-
-`artifacts/KHAOTIC-preview.html` opens directly in a browser without a server. It still provides the original 21 locally interactive screen examples, edits, selection, sample scores, and manually run clocks. It intentionally does not pretend to connect multiple phones. Use the server build for multiplayer.
+`.openai/` is ignored and is not part of the tracked source. A static-only deployment cannot serve the multiplayer API. The current task explicitly authorizes GitHub and Vercel deployment. A dedicated Supabase project supports the hosted backend; unrelated projects remain untouched.
